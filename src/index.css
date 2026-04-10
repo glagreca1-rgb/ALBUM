@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-tivoli-blue: #002244;
+  --color-tivoli-deep: #000d1a;
+  --color-tivoli-light: #0088cc;
+  --color-tivoli-aqua: #40e0d0;
+  --color-tivoli-gold: #b8860b;
+}
+
+body {
+  @apply bg-slate-900 text-slate-100 font-sans antialiased min-h-screen;
+  background-image: radial-gradient(circle at 50% 0%, #001a33 0%, #000d1a 100%);
+}
+
+.water-gradient {
+  background: linear-gradient(180deg, var(--color-tivoli-blue) 0%, var(--color-tivoli-deep) 100%);
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+}
+
+.sticker-holo {
+  background: linear-gradient(
+    135deg,
+    #ff0000 0%,
+    #ff7f00 12.5%,
+    #ffff00 25%,
+    #00ff00 37.5%,
+    #0000ff 50%,
+    #4b0082 62.5%,
+    #8b00ff 75%,
+    #ff0000 100%
+  );
+  background-size: 200% 200%;
+  animation: holo-shift 3s linear infinite;
+}
+
+.sticker-silver {
+  background: linear-gradient(135deg, #e0e0e0, #ffffff, #c0c0c0, #ffffff, #e0e0e0);
+  background-size: 200% 200%;
+  animation: holo-shift 3s linear infinite;
+}
+
+.sticker-red {
+  background: linear-gradient(135deg, #ff0000, #ff6666, #cc0000, #ff6666, #ff0000);
+  background-size: 200% 200%;
+  animation: holo-shift 3s linear infinite;
+}
+
+.sticker-green {
+  background: linear-gradient(135deg, #00ff00, #66ff66, #00cc00, #66ff66, #00ff00);
+  background-size: 200% 200%;
+  animation: holo-shift 3s linear infinite;
+}
+
+.sticker-puzzle-blue {
+  background: linear-gradient(135deg, #0000ff, #6666ff, #0000cc, #6666ff, #0000ff);
+  background-size: 200% 200%;
+  animation: holo-shift 3s linear infinite;
+}
+
+@keyframes holo-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.sticker-gold {
+  background: linear-gradient(
+    135deg, 
+    #bf953f 0%, 
+    #fcf6ba 25%, 
+    #b38728 50%, 
+    #fbf5b7 75%, 
+    #aa771c 100%
+  );
+  background-size: 200% 200%;
+  animation: gold-shimmer 2s linear infinite;
+  position: relative;
+}
+
+.sticker-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, white 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.3;
+  animation: sparkle 1.5s linear infinite;
+}
+
+@keyframes sparkle {
+  0% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.2); opacity: 0.6; }
+  100% { transform: scale(1); opacity: 0.3; }
+}
+
+@keyframes gold-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.wave-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.wave-bg::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%2300AEEF' fill-opacity='0.1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+  background-size: cover;
+  z-index: 0;
+}
+
+.bubble {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: float 10s infinite ease-in;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+}
